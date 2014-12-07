@@ -199,7 +199,7 @@ ParallelServiceActivator
 Class is responsible for parallel computing regarding CRUD (Create, Read, Update, Delete) like operations.
 
 ~~~~~~
-        @Autowired
+@Autowired
 	private IntegrationTest integrationTestService;
 	
 	@Autowired
