@@ -199,7 +199,7 @@ ParallelServiceActivator
 Class is responsible for parallel computing regarding CRUD (Create, Read, Update, Delete) like operations.
 
 ~~~~~~
-@Autowired
+    @Autowired
 	private IntegrationTest integrationTestService;
 	
 	@Autowired
@@ -227,7 +227,7 @@ Class is responsible for parallel computing regarding CRUD (Create, Read, Update
 or
 
 ~~~~~~
-                ParallelServiceActivator parallelServiceActivator = new ParallelServiceActivator();
+          ParallelServiceActivator parallelServiceActivator = new ParallelServiceActivator();
 		parallelServiceActivator.setExecutorServiceAdapter(executorServiceAdapter);
 		
 		String id = "testname";
@@ -254,7 +254,7 @@ or
 Configure Spring context with following Bean definition:
 
 ~~~~~~
-        <bean id="taskExecutor"
+    <bean id="taskExecutor"
 		class="org.springframework.scheduling.config.TaskExecutorFactoryBean">
 		<property name="poolSize" value="90" />
 		<property name="queueCapacity" value="100" />
