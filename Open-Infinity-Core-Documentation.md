@@ -1,0 +1,3 @@
+Choose version for Open Infinity Core:
+
+* [1.5.X.RELEASE Documentation](https://github.com/open-infinity/core/wiki/Open-Infinity-Core-Documentation-V1.5.X.RELEASE)
