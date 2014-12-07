@@ -227,7 +227,7 @@ Class is responsible for parallel computing regarding CRUD (Create, Read, Update
 or
 
 ~~~~~~
-          ParallelServiceActivator parallelServiceActivator = new ParallelServiceActivator();
+        ParallelServiceActivator parallelServiceActivator = new ParallelServiceActivator();
 		parallelServiceActivator.setExecutorServiceAdapter(executorServiceAdapter);
 		
 		String id = "testname";
@@ -589,6 +589,21 @@ CollectionElementUtil.iterate(expected, new MapElementCallback<String, String>()
 });
 ~~~~~~
 
+or adding traverse object
+
+~~~~~~
+	Map<String, String> expected = new HashMap<String, String>();
+	expected.put("foo","me1");
+	expected.put("bar", "me2");
+	Collection<String> traverseCollection = new ArrayList<String>();
+	CollectionElementUtil.iterate(expected, traverseCollection, new TraverseObjectMapElementCallback<String, String, Collection<String>>() {
+		public void callback(String key, String value, Collection<String> traverseCollection) {
+			<!--validate entry-->	
+			traverseCollection.add(value);
+		}			
+	});
+~~~~~~
+
 ExceptionUtil
 -----------
 Exception utility class which offers basic methods for exception throwing and stack trace resolving.
@@ -628,6 +643,62 @@ Public String toString() {
 }
 ~~~~~~
 
+ValidationUtil
+-----------
+Helper class for handling Java Beans Validation (JSR 303) and core provided exceptions (business violation exception, application exception, and system exception), and their exception levels (informative, warning, error). Below examples show usage for validation util.
+
+~~~~~~
+        @Autowired
+        ValidationUtil validationUtil;	
+
+        public void doBeanValidationChallenge() {
+            Account account = new Account(SCRIPT_FUNCTION,SCRIPT_FUNCTION);
+	    account.setAddress(SCRIPT_FUNCTION);
+	    account.setCreationDate(new Date());
+	    account.setTerminationDate(new Date());
+	    validationUtil.throwBusinessViolationExceptionOnFailure(account);
+        }
+~~~~~~
+
+or
+
+~~~~~~
+        @Autowired
+        ValidationUtil validationUtil;	
+
+        public void doBeanValidationChallenge() {
+            Account account = new Account(SCRIPT_FUNCTION,SCRIPT_FUNCTION);
+	    account.setAddress(SCRIPT_FUNCTION);
+	    account.setCreationDate(new Date());
+	    account.setTerminationDate(new Date());
+	    validationUtil.throwApplicationExceptionOnFailure(account, ExceptionLevel.WARNING);
+        }
+~~~~~~
+
+or
+
+~~~~~~
+        @Autowired
+        ValidationUtil validationUtil;	
+
+        public void doBeanValidationChallenge() {
+            Account account = new Account(SCRIPT_FUNCTION,SCRIPT_FUNCTION);
+	    account.setAddress(SCRIPT_FUNCTION);
+	    account.setCreationDate(new Date());
+	    account.setTerminationDate(new Date());
+	    validationUtil.throwSystemExceptionOnFailure(account, ExceptionLevel.WARNING, "Scripting is not allowed");
+        }
+~~~~~~
+
+Configure Spring Bean context with following content:
+
+	
+~~~~~~
+<bean id="validator"
+		class="org.springframework.validation.beanvalidation.LocalValidatorFactoryBean" /> 
+ 
+ <context:component-scan base-package="org.openinfinity" />
+~~~~~~  
 
 JdbcPropertyPlaceholderConfigurer
 -----------
