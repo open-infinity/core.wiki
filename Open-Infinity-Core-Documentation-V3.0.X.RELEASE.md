@@ -647,42 +647,42 @@ ValidationUtil
 Helper class for handling Java Beans Validation (JSR 303) and core provided exceptions (business violation exception, application exception, and system exception), and their exception levels (informative, warning, error). Below examples show usage for validation util.
 
 ~~~~~~
-        @Autowired
-        ValidationUtil validationUtil;	
+@Autowired
+ValidationUtil validationUtil;	
 
-        public void doBeanValidationChallenge() {
-            Account account = new Account(SCRIPT_FUNCTION,SCRIPT_FUNCTION);
-	    account.setAddress(SCRIPT_FUNCTION);
-	    account.setCreationDate(new Date());
-	    account.setTerminationDate(new Date());
-	    validationUtil.throwBusinessViolationExceptionOnFailure(account);
-        }
+public void doBeanValidationChallenge() {
+         Account account = new Account(SCRIPT_FUNCTION,SCRIPT_FUNCTION);
+         account.setAddress(SCRIPT_FUNCTION);
+         account.setCreationDate(new Date());
+         account.setTerminationDate(new Date());
+         validationUtil.throwBusinessViolationExceptionOnFailure(account);
+}
 ~~~~~~
 
 or
 
 ~~~~~~
-        @Autowired
-        ValidationUtil validationUtil;	
+@Autowired
+ValidationUtil validationUtil;	
 
-        public void doBeanValidationChallenge() {
-            Account account = new Account(SCRIPT_FUNCTION,SCRIPT_FUNCTION);
-	    account.setAddress(SCRIPT_FUNCTION);
-	    account.setCreationDate(new Date());
-	    account.setTerminationDate(new Date());
-	    validationUtil.throwApplicationExceptionOnFailure(account, ExceptionLevel.WARNING);
-        }
+public void doBeanValidationChallenge() {
+         Account account = new Account(SCRIPT_FUNCTION,SCRIPT_FUNCTION);
+         account.setAddress(SCRIPT_FUNCTION);
+         account.setCreationDate(new Date());
+         account.setTerminationDate(new Date());
+         validationUtil.throwApplicationExceptionOnFailure(account, ExceptionLevel.WARNING);
+}
 ~~~~~~
 
 or
 
 ~~~~~~
-        @Autowired
-        ValidationUtil validationUtil;	
+@Autowired
+ValidationUtil validationUtil;	
 
-        public void doBeanValidationChallenge() {
-            Account account = new Account(SCRIPT_FUNCTION,SCRIPT_FUNCTION);
-	    account.setAddress(SCRIPT_FUNCTION);
+public void doBeanValidationChallenge() {
+Account account = new Account(SCRIPT_FUNCTION,SCRIPT_FUNCTION);
+account.setAddress(SCRIPT_FUNCTION);
 	    account.setCreationDate(new Date());
 	    account.setTerminationDate(new Date());
 	    validationUtil.throwSystemExceptionOnFailure(account, ExceptionLevel.WARNING, "Scripting is not allowed");
