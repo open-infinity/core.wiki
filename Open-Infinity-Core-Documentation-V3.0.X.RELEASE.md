@@ -199,73 +199,72 @@ ParallelServiceActivator
 Class is responsible for parallel computing regarding CRUD (Create, Read, Update, Delete) like operations.
 
 ~~~~~~
-    @Autowired
-	private IntegrationTest integrationTestService;
+@Autowired
+private IntegrationTest integrationTestService;
+
+@Autowired
+private IntegrationTest integrationTestService2;
+
+@Autowired
+private ExecutorServiceAdapter executorServiceAdapter;
+
+public void activateServiceCallsInParallel() {
+	ParallelServiceActivator parallelServiceActivator = new ParallelServiceActivator();
+	parallelServiceActivator.setExecutorServiceAdapter(executorServiceAdapter);
+        String id = "testname";
+        parallelServiceActivator.
+		prepareToQueryAllById(integrationTestService, id, "accounts1").
+		prepareToQueryAllById(integrationTestService2, id, "accounts2").
+		activate();
 	
-	@Autowired
-	private IntegrationTest integrationTestService2;
-	
-	@Autowired
-	private ExecutorServiceAdapter executorServiceAdapter;
-	
-	public void activateServiceCallsInParallel() {
-		ParallelServiceActivator parallelServiceActivator = new ParallelServiceActivator();
-		parallelServiceActivator.setExecutorServiceAdapter(executorServiceAdapter);
-		
-		String id = "testname";
-		parallelServiceActivator.
-			prepareToQueryAllById(integrationTestService, id, "accounts1").
-			prepareToQueryAllById(integrationTestService2, id, "accounts2").
-			activate();
-	
-		Collection<Account> accounts1 = parallelServiceActivator.loadResult("accounts1");
-		Collection<Account> accounts2 = parallelServiceActivator.loadResult("accounts2");
-		// manage account informations
-	}
+	Collection<Account> accounts1 = parallelServiceActivator.loadResult("accounts1");
+	Collection<Account> accounts2 = parallelServiceActivator.loadResult("accounts2");
+	// manage account informations
+}
 ~~~~~~
 
 or
 
 ~~~~~~
-        ParallelServiceActivator parallelServiceActivator = new ParallelServiceActivator();
-		parallelServiceActivator.setExecutorServiceAdapter(executorServiceAdapter);
+ParallelServiceActivator parallelServiceActivator = new ParallelServiceActivator();
+parallelServiceActivator.setExecutorServiceAdapter(executorServiceAdapter);
 		
-		String id = "testname";
-		final Collection<Account> allAccounts = new ArrayList<Account>();
+String id = "testname";
+final Collection<Account> allAccounts = new ArrayList<Account>();
 		
-		parallelServiceActivator.
-		prepareToQueryAllById(integrationTestService, id).
-		prepareToQueryAllById(integrationTestService2, id).
-		activate().
-		onResult(new AsyncResultCallback<Collection<Account>>() {
-			@Override
-			public void onResult(Collection<Account> accounts) {	
-				allAccounts.addAll(accounts);
-			}
-		}).
-		onResult(new AsyncResultCallback<Collection<Account>>() {
-			@Override
-			public void onResult(Collection<Account> accounts) {	
-				allAccounts.addAll(accounts);
-			}
-		});
+parallelServiceActivator.
+	prepareToQueryAllById(integrationTestService, id).
+	prepareToQueryAllById(integrationTestService2, id).
+	activate().
+	onResult(new AsyncResultCallback<Collection<Account>>() {
+		@Override
+		public void onResult(Collection<Account> accounts) {	
+			allAccounts.addAll(accounts);
+		}
+	}).
+	onResult(new AsyncResultCallback<Collection<Account>>() {
+		@Override
+		public void onResult(Collection<Account> accounts) {	
+			allAccounts.addAll(accounts);
+		}
+	});
 ~~~~~~
 
 Configure Spring context with following Bean definition:
 
 ~~~~~~
-    <bean id="taskExecutor"
-		class="org.springframework.scheduling.config.TaskExecutorFactoryBean">
+<bean id="taskExecutor"
+	class="org.springframework.scheduling.config.TaskExecutorFactoryBean">
 		<property name="poolSize" value="90" />
 		<property name="queueCapacity" value="100" />
-	</bean>
+</bean>
 
-	<bean id="executorServiceAdapter"
-		class="org.springframework.core.task.support.ExecutorServiceAdapter">
-		<constructor-arg ref="taskExecutor" />
-	</bean>
+<bean id="executorServiceAdapter"
+	class="org.springframework.core.task.support.ExecutorServiceAdapter">
+	<constructor-arg ref="taskExecutor" />
+</bean>
 
-	<task:annotation-driven executor="taskExecutor" />
+<task:annotation-driven executor="taskExecutor" />
 ~~~~~~
 
 org.openinfinity.core.crypto
